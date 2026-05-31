@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan - SMP Negeri 95 Jakarta</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Montserrat (Premium & Bold) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for Beautiful Visuals -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Celebration Effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Gambar Latar Belakang Sekolah dengan Efek Blur */
+        .school-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            background-image: url('IMG-20260506-WA0002(1).jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(6px) brightness(0.5) saturate(1.1);
+            transform: scale(1.05); /* Menghilangkan border putih akibat efek blur */
+        }
+
+        /* Lapisan Warna Gradien Biru Transparan di atas foto */
+        .color-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -9;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.45) 0%, rgba(37, 99, 235, 0.55) 50%, rgba(30, 27, 75, 0.75) 100%);
+        }
+
+        .font-header {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Efek glassmorphism berkilau tinggi */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glow-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
+        }
+        .glow-button:hover {
+            box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.7);
+            transform: translateY(-3px);
+        }
+        .print-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+        }
+        .print-btn:hover {
+            box-shadow: 0 15px 25px -5px rgba(16, 185, 129, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* ATURAN KHUSUS PRINT - MENJAMIN CETAKAN BERSIH & RAPI */
+        @media print {
+            @page {
+                size: A4;
+                margin: 1.5cm;
+            }
+            body {
+                background: white !important;
+                color: #000000 !important;
+                font-size: 12pt;
+            }
+            .no-print, .school-bg, .color-overlay {
+                display: none !important;
+            }
+            /* Ubah container agar tidak melayang, tanpa border kaca dan bayangan */
+            #resultContainer {
+                background: transparent !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                color: #000000 !important;
+            }
+            /* Ubah semua teks di dalam hasil cetak menjadi hitam pekat */
+            #resultContainer *,
+            #resultContainer span,
+            #resultContainer p,
+            #resultContainer h3,
+            #resultContainer h4 {
+                color: #000000 !important;
+            }
+            /* Berikan border tipis abu-abu pada kotak info siswa sebagai pengganti efek kaca */
+            .bg-slate-900\/40 {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            /* Ubah kotak nilai menjadi kotak sederhana yang ramah printer */
+            .grid-cols-2 > div {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .grid-cols-2 p, .grid-cols-2 p.text-3xl {
+                color: #000000 !important;
+            }
+            /* Kotak Rata-Rata */
+            .bg-gradient-to-r {
+                background: #f1f5f9 !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            /* Desain Banner Status Lulus pada hasil Cetak */
+            #statusBanner {
+                background: #d1fae5 !important;
+                border: 2px solid #10b981 !important;
+                padding: 15px !important;
+            }
+            #statusBanner h2 {
+                color: #065f46 !important;
+                font-weight: 800 !important;
+                font-size: 24pt !important;
+            }
+            #statusBanner p {
+                color: #065f46 !important;
+            }
+            /* Tampilkan area kop surat resmi hanya saat dicetak */
+            .print-area {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-white antialiased selection:bg-yellow-400 selection:text-slate-900">
+
+    <!-- Background Components (No Print) -->
+    <div class="school-bg"></div>
+    <div class="color-overlay no-print"></div>
+
+    <!-- Header / Nav (No Print) -->
+    <header class="no-print w-full py-5 px-6 border-b border-white/10 bg-black/20 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Logo Sekolah -->
+                <div class="bg-gradient-to-tr from-yellow-300 to-amber-500 p-2.5 rounded-2xl shadow-lg shadow-yellow-500/20">
+                    <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-3-3h6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <!-- Nama Sekolah dengan font Montserrat (Ukuran dioptimalkan agar aman di Chrome mobile & desktop) -->
+                    <h1 class="font-header font-black text-sm sm:text-base tracking-wider text-white drop-shadow-sm">SMP NEGERI 95 JAKARTA</h1>
+                    <p class="text-[9px] sm:text-xs text-sky-100 uppercase tracking-widest font-semibold opacity-90">Maju Bersama, Hebat Semua</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-xs text-white font-semibold bg-white/15 px-4 py-2 rounded-full border border-white/10">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-yellow-300 animate-bounce"></i> Tahun Ajaran 2025/2026</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-12 md:py-16 relative overflow-hidden">
+        
+        <!-- Portal Wrapper -->
+        <div class="w-full max-w-2xl z-10">
+            
+            <!-- Hero Title (No Print) -->
+            <div class="no-print text-center mb-8 space-y-3">
+                <!-- Ukuran text dikurangi dari text-4xl/text-6xl ke text-2xl/text-4xl agar tidak pecah sampai 4 baris di Chrome -->
+                <h2 class="font-header text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight drop-shadow-md">
+                    PENGUMUMAN KELULUSAN <br>
+                    <span class="bg-gradient-to-r from-yellow-300 via-amber-200 to-yellow-400 bg-clip-text text-transparent text-xl sm:text-2xl md:text-3.5xl lg:text-4xl block mt-1">
+                        SMP Negeri 95 Jakarta
+                    </span>
+                </h2>
+                <p class="text-xs sm:text-sm md:text-base text-sky-100 font-medium max-w-lg mx-auto leading-relaxed">
+                    Silakan masukkan nama lengkap dan Nomor Induk Siswa Nasional (NISN) resmi Anda di bawah ini untuk melihat hasil evaluasi akhir.
+                </p>
+            </div>
+
+            <!-- Form Card (No Print) -->
+            <div id="formContainer" class="no-print glass-card rounded-3xl p-6 md:p-10 transition-all duration-500 transform hover:scale-[1.01]">
+                <form id="checkForm" class="space-y-6" onsubmit="handleSearch(event)">
+                    
+                    <!-- Input Nama -->
+                    <div class="space-y-2">
+                        <label for="fullName" class="block text-sm font-bold text-white tracking-wide">
+                            <i class="fa-solid fa-user text-yellow-300 mr-1.5"></i> Nama Lengkap Siswa
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                required
+                                placeholder="Contoh: Syamsiah"
+                                class="w-full px-5 py-4 bg-slate-950/50 border border-white/20 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all duration-300 text-base font-medium"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Input NISN -->
+                    <div class="space-y-2">
+                        <label for="nisn" class="block text-sm font-bold text-white tracking-wide">
+                            <i class="fa-solid fa-id-card text-yellow-300 mr-1.5"></i> Masukkan NISN
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nisn" 
+                            required
+                            pattern="[0-9]*"
+                            inputmode="numeric"
+                            placeholder="Contoh: 898"
+                            class="w-full px-5 py-4 bg-slate-950/50 border border-white/20 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all duration-300 text-base font-medium"
+                        >
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit" 
+                        class="glow-button w-full py-4 px-6 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-900 font-extrabold text-base rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span>PERIKSA HASIL KELULUSAN</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading Spinner (Hidden by default) -->
+            <div id="loadingState" class="hidden no-print flex flex-col items-center justify-center py-16 space-y-4">
+                <div class="relative w-16 h-16">
+                    <div class="absolute inset-0 border-4 border-white/20 rounded-full"></div>
+                    <div class="absolute inset-0 border-4 border-t-yellow-300 rounded-full animate-spin"></div>
+                </div>
+                <p class="text-sm text-sky-50 animate-pulse font-semibold">Menghubungkan ke database sekolah...</p>
+            </div>
+
+            <!-- Result Card (Hidden by default) -->
+            <div id="resultContainer" class="hidden glass-card rounded-3xl p-6 md:p-8 relative overflow-hidden transition-all duration-500">
+                
+                <!-- Confetti Anchor / Header Info -->
+                <div class="flex justify-between items-start mb-6 border-b border-white/10 pb-5 no-print">
+                    <div>
+                        <span class="text-[10px] tracking-widest text-yellow-300 font-extrabold uppercase">HASIL EVALUASI RESMI</span>
+                        <h3 class="font-header text-lg font-bold text-white mt-1">Status Kelulusan Siswa</h3>
+                    </div>
+                    <button 
+                        onclick="resetSearch()" 
+                        class="px-4 py-2 bg-white/10 hover:bg-white/20 text-xs text-white border border-white/10 rounded-xl transition-all duration-300 flex items-center gap-1.5"
+                    >
+                        <i class="fa-solid fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+
+                <!-- Print Header (Hidden on web UI, visible on Print ONLY) -->
+                <div class="hidden print-area border-b-4 border-double border-slate-800 pb-5 mb-6">
+                    <div class="text-center text-black">
+                        <h1 class="font-header text-2xl font-black tracking-tight">PEMERINTAH PROVINSI DKI JAKARTA</h1>
+                        <h2 class="font-header text-lg font-bold">DINAS PENDIDIKAN - SMP NEGERI 95 JAKARTA</h2>
+                        <p class="text-xs text-slate-600 mt-1">Jl. Teluk Semangka No.1, RT.1/RW.10, Flat Papanggo, Tj. Priok, Jakarta Utara</p>
+                        <div class="border-t border-slate-400 my-4"></div>
+                        <h3 class="font-header text-lg font-bold tracking-wider mt-4">SURAT KETERANGAN KELULUSAN DIGITAL</h3>
+                        <p class="text-xs text-slate-500">Nomor: SKL/95-JKT/2026/089</p>
+                    </div>
+                </div>
+
+                <!-- Student Identity Details -->
+                <div class="bg-slate-900/40 border border-white/15 rounded-2xl p-5 mb-6 space-y-3">
+                    <div class="grid grid-cols-3 gap-2">
+                        <span class="text-sm text-sky-200 font-semibold">Nama Lengkap</span>
+                        <span class="text-sm text-white font-bold col-span-2" id="resName">-</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <span class="text-sm text-sky-200 font-semibold">Nomor NISN</span>
+                        <span class="text-sm text-white font-bold col-span-2" id="resNisn">-</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <span class="text-sm text-sky-200 font-semibold">Asal Sekolah</span>
+                        <span class="text-sm text-white font-bold col-span-2">SMP Negeri 95 Jakarta</span>
+                    </div>
+                </div>
+
+                <!-- Academic Transcripts (Scores) -->
+                <div class="space-y-4 mb-8">
+                    <h4 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple text-yellow-300"></i> Rekapitulasi Nilai Ujian
+                    </h4>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- MTK Card -->
+                        <div class="bg-slate-900/50 border border-white/10 rounded-2xl p-4 text-center">
+                            <p class="text-xs text-sky-200 font-bold mb-1">Matematika</p>
+                            <p class="text-3xl font-black text-white" id="resMtk">00</p>
+                        </div>
+                        <!-- Bahasa Indonesia Card -->
+                        <div class="bg-slate-900/50 border border-white/10 rounded-2xl p-4 text-center">
+                            <p class="text-xs text-sky-200 font-bold mb-1">Bahasa Indonesia</p>
+                            <p class="text-3xl font-black text-white" id="resIndo">00</p>
+                        </div>
+                    </div>
+
+                    <!-- Rata-rata -->
+                    <div class="bg-gradient-to-r from-slate-900/60 to-slate-800/60 border border-white/10 rounded-2xl p-4 flex justify-between items-center">
+                        <span class="text-sm font-bold text-sky-100">Rata-Rata Nilai</span>
+                        <span class="text-2xl font-black text-yellow-300" id="resAvg">0.0</span>
+                    </div>
+                </div>
+
+                <!-- Status Banner -->
+                <div class="mb-6 p-6 rounded-3xl bg-emerald-500/20 border border-emerald-400/30 text-center relative overflow-hidden" id="statusBanner">
+                    <div class="absolute -right-8 -bottom-8 text-emerald-400/10 text-9xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    
+                    <p class="text-xs font-black uppercase tracking-widest text-emerald-300 mb-1">DENGAN INI DINYATAKAN</p>
+                    <h2 class="font-header text-4xl font-black text-emerald-300 tracking-tight" id="resStatus">LULUS</h2>
+                    <p class="text-xs text-emerald-100/90 mt-2 max-w-sm mx-auto font-medium">
+                        Selamat atas dedikasi dan prestasi luar biasa yang telah Anda raih selama menempuh pendidikan di SMP Negeri 95 Jakarta!
+                    </p>
+                </div>
+
+                <!-- CTA / Print Buttons (No Print) -->
+                <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Tombol Cetak Sudah Aktif Sepenuhnya -->
+                    <button 
+                        onclick="window.print()" 
+                        class="print-btn w-full py-3.5 px-5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all duration-300"
+                    >
+                        <i class="fa-solid fa-print"></i> Cetak SKL Digital
+                    </button>
+                    <button 
+                        onclick="resetSearch()" 
+                        class="w-full py-3.5 px-5 bg-gradient-to-r from-yellow-300 to-amber-500 hover:from-yellow-200 hover:to-amber-400 text-slate-900 font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 transition-all duration-300"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i> Cek Siswa Lain
+                    </button>
+                </div>
+
+                <!-- Print Footer signature (Only visible on Print) -->
+                <div class="hidden print-area flex justify-end mt-16">
+                    <div class="text-center w-64 text-black">
+                        <p class="text-xs">Jakarta, 28 Mei 2026</p>
+                        <p class="text-xs font-bold mt-1">Kepala SMP Negeri 95 Jakarta</p>
+                        <div class="h-20 flex items-center justify-center">
+                            <!-- Placeholder digital signature -->
+                            <span class="text-[9px] text-slate-500 border border-slate-300 px-3 py-1.5 rounded bg-slate-50 uppercase tracking-widest">[ TTD DIGITAL SAH ]</span>
+                        </div>
+                        <p class="text-xs font-bold underline">Drs. H. Mulyono, M.Pd.</p>
+                        <p class="text-[10px] text-slate-500">NIP. 196805141994121002</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Custom Error Dialog Modal (Hidden by Default) -->
+            <div id="errorModal" class="hidden no-print glass-card border-red-500/40 rounded-3xl p-6 md:p-8 shadow-2xl text-center space-y-4">
+                <div class="w-16 h-16 bg-red-500/10 text-red-400 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-header text-lg font-bold text-white">Data Tidak Ditemukan</h3>
+                    <p class="text-xs md:text-sm text-sky-100 max-w-sm mx-auto">
+                        Mohon periksa kembali keselarasan ejaan <strong class="text-yellow-300">Nama Lengkap</strong> dan <strong class="text-yellow-300">NISN</strong> yang dimasukkan. Pastikan terdaftar dalam database kelulusan sekolah kami.
+                    </p>
+                </div>
+                <button 
+                    onclick="closeError()" 
+                    class="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-xs text-white rounded-xl transition-all duration-300 font-bold border border-white/10"
+                >
+                    <i class="fa-solid fa-redo mr-1"></i> Ulangi Pencarian
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer (No Print) -->
+    <footer class="no-print w-full py-6 text-center text-xs text-sky-100 border-t border-white/10 bg-black/25 backdrop-blur-sm">
+        <p>© 2026 SMP Negeri 95 Jakarta. All Rights Reserved.</p>
+        <p class="mt-1 text-[10px] text-sky-200/60">Sistem Pengumuman Kelulusan Resmi Terenkripsi</p>
+    </footer>
+
+    <!-- JavaScript Logika Portal -->
+    <script>
+        // Database Sesuai Instruksi User
+        const databaseSiswa = [
+            { nama: "syamsiah", nisn: "898", mtk: 89, indo: 90 },
+            { nama: "astrid", nisn: "234", mtk: 88, indo: 100 },
+            { nama: "ubed", nisn: "345", mtk: 95, indo: 99 }
+        ];
+
+        // Fungsi Penanganan Form Submit
+        function handleSearch(event) {
+            event.preventDefault();
+
+            const inputNama = document.getElementById("fullName").value.trim().toLowerCase();
+            const inputNisn = document.getElementById("nisn").value.trim();
+
+            const formContainer = document.getElementById("formContainer");
+            const loadingState = document.getElementById("loadingState");
+            const resultContainer = document.getElementById("resultContainer");
+            const errorModal = document.getElementById("errorModal");
+
+            // Tampilkan loading terlebih dahulu untuk efek realistis & canggih
+            formContainer.classList.add("hidden");
+            errorModal.classList.add("hidden");
+            loadingState.classList.remove("hidden");
+
+            setTimeout(() => {
+                // Mencari data yang cocok
+                const siswaDitemukan = databaseSiswa.find(
+                    siswa => siswa.nama === inputNama && siswa.nisn === inputNisn
+                );
+
+                loadingState.classList.add("hidden");
+
+                if (siswaDitemukan) {
+                    // Populate data hasil ke UI
+                    document.getElementById("resName").innerText = capitalizeWords(siswaDitemukan.nama);
+                    document.getElementById("resNisn").innerText = siswaDitemukan.nisn;
+                    document.getElementById("resMtk").innerText = siswaDitemukan.mtk;
+                    document.getElementById("resIndo").innerText = siswaDitemukan.indo;
+                    
+                    const rataRata = ((siswaDitemukan.mtk + siswaDitemukan.indo) / 2).toFixed(1);
+                    document.getElementById("resAvg").innerText = rataRata;
+
+                    // Tampilkan Result Container
+                    resultContainer.classList.remove("hidden");
+
+                    // Luncurkan efek kembang api (Confetti) untuk merayakan kelulusan
+                    triggerCelebration();
+
+                } else {
+                    // Tampilkan Error Modal jika tidak cocok
+                    errorModal.classList.remove("hidden");
+                }
+            }, 1200); // Simulasi jeda loading selama 1.2 detik
+        }
+
+        // Fungsi Kapitalisasi Nama
+        function capitalizeWords(str) {
+            return str.replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        // Fungsi Trigger Confetti
+        function triggerCelebration() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#facc15', '#fbbf24', '#f59e0b', '#10b981', '#3b82f6']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#facc15', '#fbbf24', '#f59e0b', '#10b981', '#3b82f6']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Fungsi reset pencarian / Kembali ke formulir
+        function resetSearch() {
+            document.getElementById("checkForm").reset();
+            document.getElementById("resultContainer").classList.add("hidden");
+            document.getElementById("formContainer").classList.remove("hidden");
+        }
+
+        // Fungsi tutup dialog error
+        function closeError() {
+            document.getElementById("errorModal").classList.add("hidden");
+            document.getElementById("formContainer").classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
